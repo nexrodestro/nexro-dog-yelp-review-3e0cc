@@ -10,11 +10,14 @@ import { dirname } from "node:path";
 const line =
   "★★★★★ The garbage truck. Comes every Tuesday to steal our best smells, I bark once, it leaves. Undefeated in 214 visits. The whole street is safe because of me.";
 
-// Gate guard: UTF-8 text, 1-200 chars, not only whitespace, one line.
+// Gate guard: UTF-8 text, 1-200 chars, not only whitespace, one
+// line, and the review must open with its star rating — Yelp voice
+// is part of the brief, so guard it like the gate.
 if (
   line.trim().length === 0 ||
   [...line].length > 200 ||
-  line.includes("\n")
+  line.includes("\n") ||
+  !line.startsWith("★★★★★ ")
 ) {
   throw new Error(`entry violates gate: ${[...line].length} chars`);
 }
